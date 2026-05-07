@@ -460,7 +460,7 @@ def generate(
 
         print("→ Generating equirectangular HDRI…")
         progress_cb("gen", 0, steps)
-        image = gen_pipe(
+        latent_output = gen_pipe(
             prompt=prompt,
             num_inference_steps=steps,
             guidance_scale=guidance,

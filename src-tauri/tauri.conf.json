@@ -15,6 +15,10 @@
         "readFile": true,
         "readDir": true,
         "scope": ["**"]
+      },
+      "protocol": {
+        "asset": true,
+        "assetScope": ["**"]
       }
     },
     "bundle": {
