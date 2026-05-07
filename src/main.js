@@ -476,12 +476,12 @@ async function refreshThumbnails(selectedPath, shouldLoadSelection = true) {
     thumbList.appendChild(el);
 
     if (fileUrl) {
-      if (idx === 0 && !selectedPath) {
+      if (shouldLoadSelection && idx === 0 && !selectedPath) {
         currentMapPath = item.path;
         setSkyFromUrl(fileUrl);
         setStatus(`Showing ${item.filename}`);
       }
-      if (selectedPath && selectedPath === item.path) {
+      if (shouldLoadSelection && selectedPath && selectedPath === item.path) {
         currentMapPath = item.path;
         setSkyFromUrl(fileUrl);
         setStatus(`Showing ${item.filename}`);
