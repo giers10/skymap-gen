@@ -12,6 +12,8 @@ import json
 import math
 import os
 import re
+import shutil
+import sys
 import tempfile
 import torch
 from PIL import Image, ImageDraw
