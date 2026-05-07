@@ -1,0 +1,38 @@
+{
+  "package": {
+    "productName": "SkymapGen",
+    "version": "0.1.0"
+  },
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build",
+    "devPath": "http://localhost:5173",
+    "distDir": "../dist"
+  },
+  "tauri": {
+    "allowlist": {
+      "fs": {
+        "readFile": true,
+        "readDir": true,
+        "scope": ["**"]
+      }
+    },
+    "bundle": {
+      "identifier": "com.skymap.gen",
+      "resources": ["../generate_equirect.py", "../default.png"]
+    },
+    "windows": [
+      {
+        "label": "main",
+        "title": "Skymap Generator",
+        "fullscreen": false,
+        "resizable": true,
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  }
+}

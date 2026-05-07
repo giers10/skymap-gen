@@ -1,0 +1,13 @@
+[package]
+name = "skymap-gen"
+version = "0.1.0"
+authors = ["Skymap"]
+edition = "2021"
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tauri = { version = "1.5", features = [ "fs-read-file", "fs-read-dir"] }
+
+[build-dependencies]
+tauri-build = { version = "1.5", features = [] }
