@@ -662,6 +662,7 @@ def generate(
                 height,
                 seam_inpaint,
             )
+            raise RuntimeError("Failed to restart Python for seam inpaint post-processing")
 
         return postprocess_image(
             prompt,
