@@ -46,6 +46,7 @@ REALESRGAN_MODEL = "RealESRGAN_x4plus.pth"
 REALESRGAN_SCALE = 4  # x4 model for full upscale
 # Recommended VAE for SDXL checkpoints
 SDXL_VAE = "stabilityai/sdxl-vae"
+PROMPT_ENRICHMENT_SUFFIX = ", equirectangular 360 view"
 
 
 def downloads_allowed() -> bool:
@@ -101,6 +102,13 @@ def sanitize_name(prompt: str) -> str:
     base = re.sub(r"\s+", "_", base)
     base = re.sub(r"[^a-z0-9_]+", "", base)
     return base or "env"
+
+
+def enrich_prompt(prompt: str) -> str:
+    prompt = prompt.strip()
+    if prompt.endswith(PROMPT_ENRICHMENT_SUFFIX):
+        return prompt
+    return f"{prompt}{PROMPT_ENRICHMENT_SUFFIX}"
 
 
 def next_filename(output_dir: str, base: str, width: int, height: int) -> str:
