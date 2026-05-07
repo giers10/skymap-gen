@@ -75,3 +75,5 @@ venv
 venv/
 yarn-debug.log*
 yarn-error.log*
+*.o
+*.lock
